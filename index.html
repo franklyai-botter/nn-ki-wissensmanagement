@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KI-Wissensmanagement — Komplettkurs | NeuralNautic</title>
+<meta name="description" content="Wissen sichern. Auffindbar machen. Für jede KI nutzbar. Warum das Wissen, auf das KI zugreift, über Erfolg oder Scheitern entscheidet – und wie eine produktionsreife RAG-Pipeline konkret aufgebaut wird.">
+<meta name="keywords" content="KI-Wissensmanagement, RAG, Retrieval Augmented Generation, Embeddings, Chunking, Hybrid Search, Reranking, pgvector, Mittelstand, NeuralNautic">
+<meta name="author" content="NeuralNautic">
+<meta name="theme-color" content="#0A2028">
+<link rel="icon" href="assets/favicon.ico">
+<link rel="apple-touch-icon" href="assets/nn-stern.png">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="KI-Wissensmanagement — Komplettkurs | NeuralNautic">
+<meta property="og:description" content="Wissen sichern. Auffindbar machen. Für jede KI nutzbar. Der komplette Weg zur produktionsreifen RAG-Pipeline.">
+<meta property="og:image" content="assets/nn-monogramm.png">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="bg-veil" aria-hidden="true"></div>
+
+<!-- ================= HEADER ================= -->
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="#start">
+      <img src="assets/nn-stern.png" alt="" width="34" height="34">
+      <span>NeuralNautic</span>
+    </a>
+
+    <nav class="hdr-nav" id="nav">
+      <a href="#agenda">Agenda</a>
+      <a href="#ausgangslage">Ausgangslage</a>
+      <a href="#grundlagen">Grundlagen</a>
+      <a href="#technik">Technik</a>
+      <a href="#praxis">Praxis</a>
+      <a href="#monetarisierung">Monetarisierung</a>
+      <a href="#fahrplan">Fahrplan</a>
+    </nav>
+
+    <button class="notes-toggle" id="notesBtn" aria-pressed="false">Sprechernotizen</button>
+
+    <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false">
+      <svg width="22" height="16" viewBox="0 0 22 16" fill="none" aria-hidden="true">
+        <path d="M1 1h20M1 8h20M1 15h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <div class="progress" id="progress" aria-hidden="true"></div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer">
+  <a href="#agenda">Agenda</a>
+  <a href="#ausgangslage">Ausgangslage</a>
+  <a href="#grundlagen">Grundlagen</a>
+  <a href="#technik">Technik</a>
+  <a href="#praxis">Praxis</a>
+  <a href="#monetarisierung">Monetarisierung</a>
+  <a href="#fahrplan">Fahrplan</a>
+  <a href="#" id="drawerNotes">Sprechernotizen ein/aus</a>
+</div>
+
+<main>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="start">
+  <div class="hero-bg"><img src="assets/bg-neural-network.png" alt="" fetchpriority="high"></div>
+  <div class="hero-veil" aria-hidden="true"></div>
+  <img class="hero-star" src="assets/nn-monogramm.png" alt="" aria-hidden="true">
+
+  <div class="wrap">
+    <div class="hero-in">
+      <p class="eyebrow">Komplettkurs</p>
+      <h1>KI-<em>Wissens</em><br>management</h1>
+      <p class="hero-claim">Wissen sichern. Auffindbar machen.<br>Für jede KI nutzbar.</p>
+      <p class="hero-txt">
+        Warum das Wissen, auf das KI zugreift, über Erfolg oder Scheitern entscheidet –
+        und wie eine produktionsreife RAG-Pipeline konkret aufgebaut wird.
+      </p>
+      <div class="btns">
+        <a class="btn" href="#agenda">Kurs starten <span aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="#technik">Direkt zur Technik <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="hero-meta" style="margin-top:38px">
+        <span>NeuralNautic</span><i>·</i><span>spring.gate BDM-Profis</span><i>·</i><span>Vortragsdauer ca. 20 Minuten</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AGENDA ================= -->
+<section class="sec sec--alt" id="agenda">
+  <div class="wrap">
+    <p class="eyebrow reveal">Agenda</p>
+    <h2 class="title reveal">Fünf Kapitel in 20 Minuten</h2>
+
+    <div class="agenda">
+      <div class="ag-row reveal"><span class="n">1</span><div><h4>Grundlagen</h4><p>Was KI-Wissensmanagement ist – und welchen Fehler fast alle machen</p></div><span class="t">4 Min</span></div>
+      <div class="ag-row reveal"><span class="n">2</span><div><h4>Technik</h4><p>RAG, Embeddings, Chunking, Hybrid Search, Reranking</p></div><span class="t">6 Min</span></div>
+      <div class="ag-row reveal"><span class="n">3</span><div><h4>Umsetzung</h4><p>Die komplette Pipeline: OCR → Vektor-DB → Chatbot</p></div><span class="t">4 Min</span></div>
+      <div class="ag-row reveal"><span class="n">4</span><div><h4>Use Cases</h4><p>Wissensassistent, Onboarding-Agent, Voice-Agent</p></div><span class="t">3 Min</span></div>
+      <div class="ag-row reveal"><span class="n">5</span><div><h4>Monetarisierung</h4><p>Vom Wissen zu Umsatz, Gehalt, Wettbewerbsvorteil</p></div><span class="t">3 Min</span></div>
+    </div>
+
+    <div class="note">
+      <p class="note-h">Sprechernotiz · 0:40–1:10</p>
+      <p>Nicht vorlesen. Betonen: Kapitel 2 und 3 sind das Herzstück – dort läuft die Pipeline Schritt für Schritt durch. Kapitel 5 ist für viele der wertvollste Teil.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AUSGANGSLAGE ================= -->
+<section class="sec" id="ausgangslage">
+  <div class="wrap">
+
+    <!-- Slide 3 -->
+    <p class="eyebrow reveal">Das Problem</p>
+    <h2 class="title reveal">Wissen ist da – nur nicht auffindbar</h2>
+
+    <div class="grid g3 reveal" style="margin-bottom:36px">
+      <div class="card stat"><b>25 %</b><span>der Arbeitszeit geht für die Suche nach Antworten drauf</span></div>
+      <div class="card stat"><b>10 h</b><span>pro Woche und Kopf – bei einer 40-Stunden-Woche</span></div>
+      <div class="card stat"><b>4 statt 3</b><span>Mitarbeiter eingestellt: einer sucht nur, statt Wert zu schaffen</span></div>
+    </div>
+
+    <div class="grid g-2-1 reveal">
+      <div class="card card--flat">
+        <p class="chart-cap">Die 40-Stunden-Woche eines Wissensarbeiters</p>
+        <div class="chart">
+          <div class="bars">
+            <div class="bar is-hot"><em>10 h</em><i data-h="33"></i></div>
+            <div class="bar"><em>30 h</em><i data-h="100"></i></div>
+          </div>
+          <div class="bar-lbls"><span>Suche nach Antworten</span><span>Eigentliche Wertschöpfung</span></div>
+        </div>
+      </div>
+      <div class="card card--flat">
+        <p>Verloren geht es in E-Mail-Postfächern, alten PDFs auf dem SharePoint, in den Köpfen einzelner Menschen und in tausenden Dokumenten, die niemand mehr findet.</p>
+      </div>
+    </div>
+
+    <p class="src reveal">Quelle: Atlassian-Studie 2025 – 12.000 Wissensarbeiter, 200 Führungskräfte (Angaben laut Videokurs, nicht gegengeprüft).</p>
+
+    <div class="note">
+      <p class="note-h">Sprechernotiz · 1:10–2:10</p>
+      <p>Bild verwenden: Es ist so, als würde ein Unternehmen vier Mitarbeiter einstellen, aber nur drei erscheinen zur Arbeit – weil der vierte permanent nur nach Informationen sucht.</p>
+      <p>Publikum abholen: Wer hat heute schon jemanden gefragt, weil er ein Dokument nicht gefunden hat?</p>
+    </div>
+
+    <hr class="rule">
+
+    <!-- Slide 4 -->
+    <p class="eyebrow reveal">Der eigentliche Befund</p>
+    <h2 class="title reveal">Fast alle setzen KI ein. Fast niemand skaliert sie.</h2>
+
+    <div class="grid g-2-1 reveal">
+      <div class="card card--flat">
+        <div class="chart">
+          <div class="bars">
+            <div class="bar"><em>88 %</em><i data-h="100"></i></div>
+            <div class="bar is-hot"><em>7 %</em><i data-h="8"></i></div>
+          </div>
+          <div class="bar-lbls"><span>Setzen KI in irgendeiner Form ein</span><span>Haben KI flächendeckend im Betrieb ausgerollt</span></div>
+        </div>
+      </div>
+      <div class="card card--flat">
+        <h4>Was das bedeutet</h4>
+        <p>Fast jeder hat KI inzwischen ausprobiert – nur ein verschwindend kleiner Bruchteil bekommt sie so zum Laufen, dass sie im ganzen Unternehmen echten Mehrwert liefert.</p>
+        <p>Die Wahrscheinlichkeit liegt damit bei über 90 %, dass Ihr Unternehmen noch keine KI-optimierten Wissenssysteme für alle Mitarbeiter ausgerollt hat.</p>
+      </div>
+    </div>
+
+    <div class="callout reveal">
+      <p>Der Engpass ist nicht das Modell.<br>Es ist der Zugriff auf das eigene Wissen.</p>
+    </div>
+
+    <p class="src reveal">Quelle: McKinsey, State of AI (Angaben laut Videokurs).</p>
+
+    <div class="note">
+      <p class="note-h">Sprechernotiz · 2:10–2:50</p>
+      <p>Das ist die Zahl, die Entscheider hängen lässt: 88 zu 7. Pause nach dem Vorlesen machen.</p>
+      <p>Wichtig für die Argumentation: Der Unterschied zwischen den 88 % und den 7 % ist fast nie das Modell – es ist die Frage, ob die KI an das Unternehmenswissen herankommt.</p>
+    </div>
+
+    <hr class="rule">
+
+    <!-- Slide 5 -->
+    <p class="eyebrow reveal">Die fünf Grenzen · Nummer 2 bis 5</p>
+    <h2 class="title reveal">Warum „einfach KI nutzen“ nicht reicht</h2>
+
+    <div class="grid g4 reveal">
+      <div class="card"><span class="num">2</span><h4>Blick durchs Schlüsselloch</h4><p>Chatbots und Agenten sehen nur einen Ausschnitt des Wissens: Halluzinationen, schwankende Qualität, wechselnde Antworten.</p></div>
+      <div class="card"><span class="num">3</span><h4>Datenschutz &amp; Geheimnisse</h4><p>Verbote helfen nicht: rund 80 % nutzen Schatten-KI und blasen Firmenwissen in kostenfreie Chat-Pläne.</p></div>
+      <div class="card"><span class="num">4</span><h4>Anbieter-Abhängigkeit</h4><p>Der Markt dreht sich zu schnell für einen einzigen Spieler. Wissen gehört ins Haus – auch offline nutzbar.</p></div>
+      <div class="card"><span class="num">5</span><h4>Basteleien skalieren nicht</h4><p>Vektordatenbank-Experimente ohne Konzept: zu komplex, kosten am Ende mehr Zeit als Handarbeit.</p></div>
+    </div>
+
+    <div class="callout plain reveal">
+      <p>Grenze 1 war die 88-zu-7-Lücke von der Folie davor. Und es liegt nicht an Ihnen: Die Großen können oder wollen es nicht lösen – Eigenbau ohne Methode überfordert selbst Konzerne.</p>
+    </div>
+
+    <div class="note">
+      <p class="note-h">Sprechernotiz · 2:50–3:50</p>
+      <p>Grenze 1 ist die 88/7-Zahl von der Folie davor – deshalb starten die Karten hier bei 2.</p>
+      <p>Wichtigster Punkt für Entscheider: Grenze 3 (Datenschutz). Verbote funktionieren nicht, Schatten-KI passiert ohnehin. Die Frage ist nicht ob, sondern auf welcher Infrastruktur.</p>
+      <p>Grenze 2 mit dem Bild erklären: Die KI schaut auf Ihr Unternehmenswissen wie durch ein Schlüsselloch in eine riesige Bibliothek. Was im Sichtfeld liegt, analysiert sie beeindruckend gut – alles links und rechts bleibt unsichtbar.</p>
+    </div>
+
+    <hr class="rule">
+
+    <!-- Slide 6 -->
+    <p class="eyebrow reveal">Die eigentliche Dringlichkeit</p>
+    <h2 class="title reveal">Wissenstransfer von Mensch zu Mensch – rechnerisch unmöglich geworden</h2>
+
+    <div class="grid g3 reveal" style="margin-bottom:36px">
+      <div class="card stat"><b>13,4 Mio.</b><span>Erwerbstätige gehen in den nächsten 15 Jahren in Rente – knapp ein Drittel</span></div>
+      <div class="card stat"><b>4.000</b><span>erfahrene Köpfe verlassen jeden Werktag den Arbeitsmarkt – mit ihrem Wissen</span></div>
+      <div class="card stat"><b>114.000</b><span>Mittelständler planen pro Jahr die Schließung, weil kein Nachfolger da ist</span></div>
+    </div>
+
+    <div class="grid g-2-1 reveal">
+      <div class="card card--flat">
+        <p class="chart-cap">Rentner je 100 Erwerbstätige</p>
+        <div class="chart">
+          <div class="bars">
+            <div class="bar"><em>33</em><i data-h="54"></i></div>
+            <div class="bar"><em>45</em><i data-h="74"></i></div>
+            <div class="bar is-hot"><em>61</em><i data-h="100"></i></div>
+          </div>
+          <div class="bar-lbls"><span>heute</span><span>2050</span><span>2070</span></div>
+        </div>
+      </div>
+      <div class="card card--flat">
+        <p>Der Erfolg der Hidden Champions basiert nicht auf Steuern, Kapital oder Förderung – sondern auf über Generationen verfeinertem Spezialwissen in radikal engen Nischen. Genau dieses Wissen wandert derzeit unbemerkt in den Ruhestand.</p>
+      </div>
+    </div>
+
+    <p class="src reveal">Zahlen laut Videokurs: Statistisches Bundesamt, KfW-Nachfolgemonitoring. 2050 interpoliert. Nicht gegengeprüft.</p>
+
+    <div class="note">
+      <p class="note-h">Sprechernotiz · 3:50–5:00</p>
+      <p>Hier langsamer sprechen. Das ist das Argument, das Entscheider bewegt – nicht Produktivität.</p>
+      <p>Beispiel Vakuumschmelze (Hanau, unter 100.000 Einwohner): für über 500 Mio. USD in die USA geholt, um Amerika aus der chinesischen Abhängigkeit bei Hochleistungsmagneten zu lösen. Grund: über 100 Jahre metallurgisches Spezialwissen, das mit Kapital allein nicht in vertretbarer Zeit nachbaubar ist.</p>
+      <p>Weitere Zahlen für Rückfragen: 57 % der Mittelständler sind 55+ (vor 20 Jahren 20 %); Geburtenrate 2024 bei 1,35 (nötig 2,1); Erwerbsbevölkerung sinkt bis 2050 von 51 auf 48 Mio.</p>
+      <p>Schlusssatz: Datenschutz und Produktivität sind daneben Nebenkriegsschauplätze.</p>
+    </div>
+
+    <hr class="rule">
+
+    <!-- Slide 7 -->
+    <p class="eyebrow reveal">Der Nutzen</p>
+    <h2 class="title reveal">Was funktionierendes KI-Wissensmanagement bringt</h2>
+
+    <div class="grid g2 reveal">
+      <div class="card"><h4>Modellunabhängig chatten</h4><p>Mit allen Dateien und jedem Modell – PDFs, Word, technische Zeichnungen. Modellwechsel per Klick.</p></div>
+      <div class="card"><h4>Echte Arbeitszeit zurück</h4><p>Ganze Stellen, die heute nur suchen, werden frei – gleicher Personaleinsatz, mehr Umsatz.</p></div>
+      <div class="card"><h4>Motiviertere Mitarbeiter</h4><p>Produktive, rechtssichere KI im Alltag – ohne auf die Stärke der großen Modelle zu verzichten.</p></div>
+      <div class="card"><h4>Onboarding halbiert</h4><p>Statt 6–12 Monaten bis zur Wirtschaftlichkeit: Monate früher produktiv, weniger Rückfragen.</p></div>
+    </div>
+
+    <div class="callout plain reveal">
+      <p>Bessere Entscheidungen: nicht Bauchgefühl, nicht ein Modell ohne Firmenkenntnis – sondern das gesamte Firmenwissen im Entscheidungsprozess.</p>
+    </div>
+
+    <p class="src reveal">Erfahrungsbasis laut Videokurs: über 600 Unternehmen in 12 Monaten – vom Familienunternehmen bis zum europäischen Weltmarktführer.</p>
+
+    <div class="note">
+      <p class="note-h">Sprechernotiz · 5:00–5:50</p>
+      <p>Nicht alle gleich stark betonen: Punkt 4 (Onboarding) ist der greifbarste Business Case, Punkt 2 der monetarisierbarste.</p>
+      <p>Anekdote: In vielen Unternehmen dauert die Einarbeitung 6–12 Monate bis zur Wirtschaftlichkeit. Stellen Sie sich vor, Sie halbieren das nur.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= KAPITEL 1 ================= -->
+<section class="chapter">
+  <div class="wrap">
+    <div class="chapter-txt">
+      <p class="kicker">Kapitel 1</p>
+      <h2>Grundlagen</h2>
+      <p>Was KI-Wissensmanagement wirklich ist – und welchen Fehler fast alle machen.</p>
+    </div>
+    <img src="assets/nn-stern-gold.png" alt="" aria-hidden="true">
+  </div>
+</section>
+
+<section class="sec" id="grundlagen">
+  <div class="wrap">
+
+    <!-- Slide 9 -->
+    <p class="eyebrow reveal">Grundlagen</p>
+    <h2 class="title reveal">Zwei Bilder: Babel und das Aleph</h2>
+
+    <div class="grid g2 reveal">
+      <div class="card">
+        <h4>Die Bibliothek von Babel</h4>
+        <p class="mono" style="margin-bottom:14px">Borges, 1941</p>
+        <ul class="bullets">
+          <li>Enthält jedes denkbare Buch – jede Wahrheit und jede Lüge.</li>
+          <li>Die Bibliothekare suchen ihr Leben lang und finden nie etwas.</li>
+          <li>Zwischen den Wahrheiten stehen unzählige Varianten, die sich nur um ein Komma unterscheiden.</li>
+        </ul>
+        <p style="margin-top:16px;color:var(--signal-alert)">= Ihr Unternehmenswissen heute: alles vorhanden, nichts auffindbar.</p>
+      </div>
+      <div class="card card--accent">
+        <h4>Das Aleph</h4>
+        <p class="mono" style="margin-bottom:14px">Borges, 1945</p>
+        <ul class="bullets">
+          <li>Ein einziger Punkt, in dem alle Information gleichzeitig versammelt ist.</li>
+          <li>Verdichtet, sofort zugänglich, exakt geordnet – im Augenblick der Frage.</li>
+          <li>Vannevar Bush formulierte 1945 dasselbe technisch als „Memex“: Das Problem sei nicht, Wissen zu erzeugen, sondern es wiederzufinden.</li>
+        </ul>
+        <p style="margin-top:16px;color:var(--signal-ok)">= Das Ziel jeder RAG-Pipeline.</p>
+      </div>
+    </div>
+
+    <div class="callout plain reveal">
+      <p>Aus Bushs Aufsatz „As We May Think“ ist fast alles entstanden, was wir heute selbstverständlich nutzen: das Internet, jede Suchmaschine, jedes Wiki – und RAG-Pipelines.</p>
+    </div>
+
+    <div class="note">
+      <p class="note-h">Sprechernotiz · 6:00–7:10</p>
+      <p>Babel = Ihr Ist-Zustand. Aleph = Ihr Ziel. Diese Gegenüberstellung trägt den ganzen Vortrag; später darauf zurückverweisen.</p>
+      <p>Vannevar Bush war derselbe Mann, der zuvor das Manhattan-Projekt wissenschaftlich koordiniert hatte. Juli 1945, „The Atlantic“. Schon damals war das verfügbare Wissen so gewaltig, dass sich die US-Regierung damit befasste.</p>
+      <p>Memex: ein Schreibtisch, der über Mikrofilm das Wissen eines Forschers speichert und über klickbare Verknüpfungen – heute Hyperlinks – abrufbar macht.</p>
+    </div>
+
+    <hr class="rule">
+
+    <!-- Slide 10 -->
+    <p class="eyebrow reveal">Der häufigste Fehler</p>
+    <h2 class="title reveal">Die Funes-Falle: Context Stuffing</h2>
+    <p class="lead reveal">Borges’ Figur Ireneo Funes erinnert sich nach einem Sturz an jedes Detail seines Lebens – jeden Wolkenschatten, jede Holzmaserung, jede Sekunde der letzten 20 Jahre.</p>
+
+    <div class="callout reveal" style="margin-bottom:30px">
+      <p>„Funes weiß alles – und versteht nichts.“</p>
+    </div>
+
+    <p class="reveal" style="max-width:72ch">Er kann nicht abstrahieren und nicht unterscheiden, was relevant ist. Genau das passiert Ihrem Modell, wenn Sie es mit allem gleichzeitig füttern.</p>
+
+    <div class="grid g3 reveal" style="margin-top:30px">
+      <div class="card">
+        <h4>Der typische Fall im Unternehmen</h4>
+        <p>Eine simple Frage nach einem vergleichbaren Angebot – die Antwort steckt verstreut in 800 PDFs auf dem SharePoint, in den Mails von vier Vertrieblern und in einer Excel-Liste, die niemand weiterführt.</p>
+      </div>
+      <div class="card">
+        <h4>So bauen Sie Context Stuffing – meist unbemerkt</h4>
+        <ul class="bullets">
+          <li>Eine riesige CLAUDE.md / AGENTS.md als zentrale Anweisungsdatei</li>
+          <li>Custom GPTs mit einem Ordner voller 50 PDFs</li>
+          <li>Endlos lange System-Prompts</li>
+          <li>Alle Dokumente „einfach mal freigeben“</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Die Folgen</h4>
+        <ul class="bullets">
+          <li>Langsam und teuer – jede Frage verarbeitet tausende Seiten neu</li>
+          <li>„Lost in the Middle“: die Mitte des Kontexts geht verloren</li>
+          <li>Antwortet mit dem, was zufällig oben lag – schwammig oder halluziniert</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note">
+      <p class="note-h">Sprechernotiz · 7:10–8:10</p>
+      <p>Hier nicken die meisten – fast jeder hat genau das gebaut.</p>
+      <p>Wer alles in den Kontext kippt, hat seine eigene kleine Bibliothek von Babel gebaut: Der KI-Bibliothekar liest jede PDF von vorne bis hinten, nur um drei Sätze zu finden.</p>
+    </div>
+
+    <hr class="rule">
+
+    <!-- Slide 11 -->
+    <p class="eyebrow reveal">Der Zwischenschritt, der nicht reicht</p>
+    <h2 class="title reveal">Wo die reine Stichwortsuche scheitert</h2>
+
+    <div class="grid g3 reveal">
+      <div class="card"><h4>Der Ansatz</h4><p>Coding-Agents nutzen grep und Volltextsuche über viele Markdown-Dateien. Karpathys „LLM Knowledge Base“ funktioniert so.</p></div>
+      <div class="card"><h4>Wo er trägt</h4><p>Persönliche Recherche: ca. 100 Artikel, wenige tausend Wörter. Ausdrücklich als persönliches Setup positioniert.</p></div>
+      <div class="card"><h4>Wo er bricht</h4><p>Tausende verteilte Dokumente in 50 Formaten. Die relevante Klausel heißt im Dokument anders als im Kopf – „Force Majeure“ findet man so nicht.</p></div>
+    </div>
+
+    <div class="card card--accent reveal" style="margin-top:24px">
+      <h4>Die Lösung: ein Bedeutungsverzeichnis</h4>
+      <p>Geben Sie dem Bibliothekar nicht nur die Bücher, sondern ein Verzeichnis – kein alphabetisches Stichwortverzeichnis, sondern eines, das vorab nach Bedeutung katalogisiert hat, wo welche Information thematisch verankert ist. Bei der Frage schlägt er dort nach und zieht in Sekundenbruchteilen genau die drei Seiten heraus, die die Frage beantworten.</p>
+      <p style="margin-top:14px;color:var(--glow-aqua)">Technisch ist dieses Bedeutungsverzeichnis die Vektordatenbank – genau dort geht es im nächsten Kapitel weiter.</p>
+    </div>
+
+    <div class="note">
+      <p class="note-h">Sprechernotiz · 8:10–9:00</p>
+      <p>Wichtig für Techniker im Publikum: Karpathys Ansatz wird oft als Gegenargument gegen RAG zitiert. Er selbst positioniert ihn ausdrücklich als persönliches Recherche-Setup, nicht als Lösung für Unternehmenswissen.</p>
+      <p>Das Force-Majeure-Beispiel funktioniert immer: Wer in einem 50-seitigen Vertrag danach gesucht hat, weiß, warum exakte Wortsuche versagt.</p>
+    </div>
+
+    <hr class="rule">
+
+    <!-- Slide 12 -->
+    <p class="eyebrow reveal">Die Definition</p>
+    <h2 class="title reveal">Wissensmanagement und RAG – zwei Hälften</h2>
+
+    <div class="grid g2 reveal">
+      <div class="card"><h4>Wissensmanagement</h4><p>Was Ihr Unternehmen weiß – und wie Sie es ordnen.</p></div>
+      <div class="card"><h4>RAG</h4><p>Die Maschine, die im richtigen Moment das richtige Stück findet und es der KI in die Hand drückt.</p></div>
+    </div>
+
+    <div class="callout reveal">
+      <p>Das eine ohne das andere bringt nichts. Sie brauchen immer beides.</p>
+    </div>
+
+    <div class="callout plain reveal">
+      <p><strong style="color:var(--fg-1)">Retrieval Augmented Generation:</strong> Statt 800 PDFs in den Kontext zu kippen, schlägt RAG die Frage in einem separat angelegten Bedeutungsverzeichnis nach und übergibt dem Modell nur die drei bis vier Stellen, die sie tatsächlich beantworten.</p>
+    </div>
+
+    <div class="note">
+      <p class="note-h">Sprechernotiz · 9:00–9:30</p>
+      <p>Merksatz des Vortrags. Langsam sprechen, Pause nach „Sie brauchen immer beides.“</p>
+      <p>Drei Probleme verschwinden auf einen Schlag: Halluzinationen sinken (Antwort muss auf Belege gestützt werden), es bleibt schnell und tokeneffizient, und es bleibt aktuell – neues Wissen wird nachgepflegt, ohne das Modell neu zu trainieren.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= KAPITEL 2 ================= -->
+<section class="chapter">
+  <div class="wrap">
+    <div class="chapter-txt">
+      <p class="kicker">Kapitel 2</p>
+      <h2>Technik</h2>
+      <p>Jedes RAG-System – egal welche der sieben Architekturen – hat genau zwei Phasen.</p>
+    </div>
+    <img src="assets/nn-stern-gold.png" alt="" aria-hidden="true">
+  </div>
+</section>
+
+<section class="sec" id="technik">
+  <div class="wrap">
+
+    <!-- Slide 13 -->
+    <div class="grid g2 reveal">
+      <div class="card card--accent">
+        <span class="num">1</span>
+        <h4>Indexierung <span class="mono" style="color:var(--fg-3);font-weight:400">— einmalig, vorab</span></h4>
+        <ul class="bullets" style="margin-top:12px">
+          <li>Wissen wird aufbereitet und durchsuchbar gemacht</li>
+          <li>OCR → Chunking → Embedding → Vektordatenbank</li>
+          <li>Läuft im Hintergrund, auch bei jedem neuen Dokument</li>
+          <li>Hier entscheiden sich Qualität und Kosten des Systems</li>
+        </ul>
+      </div>
+      <div class="card card--accent">
+        <span class="num">2</span>
+        <h4>Retrieval &amp; Generierung <span class="mono" style="color:var(--fg-3);font-weight:400">— live, bei jeder Frage</span></h4>
+        <ul class="bullets" style="margin-top:12px">
+          <li>Frage wird in denselben Bedeutungsraum übersetzt</li>
+          <li>Suche → Hybrid Search → Reranking → LLM-Antwort</li>
+          <li>Muss in Millisekunden laufen – Latenz ist Produktqualität</li>
+          <li>Liefert Antwort plus Quellenangabe</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout plain reveal">
+      <p>Wenn Sie in einem Angebot nicht erkennen, was in Phase 1 und was in Phase 2 passiert, fragen Sie nach.</p>
+    </div>
+
+    <div class="note">
+      <p class="note-h">Sprechernotiz · 9:30–10:10</p>
+      <p>Diese Folie ist der Anker für die nächsten sieben Folien. Sagen: Egal wie kompliziert ein Anbieter das darstellt – jedes System lässt sich auf diese zwei Phasen herunterbrechen.</p>
+      <p>Wichtigster technischer Merksatz, der später wiederkommt: Im Retrieval muss dasselbe Embedding-Modell verwendet werden wie in der Indexierung.</p>
+    </div>
+
+    <hr class="rule">
+
+    <!-- Slide 14 -->
+    <p class="eyebrow reveal">Landkarte</p>
+    <h2 class="title reveal">Sieben Architekturen, sieben Optimierungen</h2>
+
+    <div class="card card--flat reveal">
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Architektur</th><th>Optimierungstechnik</th></tr></thead>
+          <tbody>
+            <tr class="is-marked"><td class="k">Vector RAG (klassisch)</td><td class="k">Reranking</td></tr>
+            <tr class="is-marked"><td class="k">Hybrid RAG</td><td>Contextual Retrieval</td></tr>
+            <tr><td>Knowledge-Graph RAG / GraphRAG</td><td>Query Expansion</td></tr>
+            <tr><td>Agentic RAG</td><td>Multi-Query</td></tr>
+            <tr><td>Hierarchisches RAG</td><td>Late Chunking</td></tr>
+            <tr><td>Self-Reflective RAG</td><td class="k">Context-Aware Chunking</td></tr>
+            <tr><td>Iteratives / Multi-Hop RAG</td><td>Fine-tuned Embeddings</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="src">Hervorgehoben = das, was wir in den nächsten Minuten tatsächlich aufbauen. Damit ist der Großteil der Praxisfälle abgedeckt.</p>
+    </div>
+
+    <div class="flow-note reveal" style="margin-top:20px">Praxisregel: Eine Architektur plus drei bis fünf Optimierungstechniken – nicht mehr. Alles andere ist Beraterlatein.</div>
+
+    <div class="note">
+      <p class="note-h">Sprechernotiz · 10:10–10:50</p>
+      <p>Bewusst nicht alle Begriffe erklären. Zweck: Orientierung geben und Angst nehmen. Sagen: Sie werden all diese Begriffe in Beraterangeboten lesen – ab jetzt können Sie sie einordnen.</p>
+    </div>
+
+    <hr class="rule">
+
+    <!-- Slide 15 -->
+    <p class="eyebrow reveal">Phase 1 · Fundament</p>
+    <h2 class="title reveal">Ein Modell versteht keine Wörter – nur Zahlen</h2>
+
+    <div class="card card--flat reveal">
+      <p class="chart-cap">Tokenizer · nachgebaute Ansicht</p>
+      <div class="chips">
+        <span class="chip">Die<u>8796</u></span><span class="chip alt">·Nord<u>44710</u></span><span class="chip">mark<u>6199</u></span>
+        <span class="chip alt">·Arbeit<u>71130</u></span><span class="chip">stech<u>20675</u></span><span class="chip">nik<u>8127</u></span>
+        <span class="chip alt">·GmbH<u>51712</u></span><span class="chip">·ist<u>1495</u></span><span class="chip">·seit<u>19366</u></span>
+        <span class="chip">·<u>220</u></span><span class="chip">200<u>1049</u></span><span class="chip">1<u>16</u></span>
+        <span class="chip">·nach<u>8996</u></span><span class="chip alt">·ISO<u>9834</u></span><span class="chip">·<u>220</u></span>
+        <span class="chip">900<u>7467</u></span><span class="chip">1<u>16</u></span><span class="chip alt">·zertifi<u>89234</u></span>
+        <span class="chip">ziert<u>12908</u></span><span class="chip">.<u>13</u></span>
+      </div>
+      <div class="grid g4" style="margin-top:22px;gap:14px">
+        <div><p class="chart-cap" style="margin-bottom:4px">Wörter</p><p class="mono" style="font-size:20px;color:var(--fg-1)">11</p></div>
+        <div><p class="chart-cap" style="margin-bottom:4px">Token</p><p class="mono" style="font-size:20px;color:var(--fg-1)">25</p></div>
+        <div><p class="chart-cap" style="margin-bottom:4px">Richtwert</p><p class="mono" style="font-size:16px;color:var(--glow-aqua)">100 Token ≈ 75 Wörter</p></div>
+        <div><p class="small muted" style="font-style:italic">Deutsche Fachbegriffe erzeugen mehr Token als englische – das kostet real Geld.</p></div>
+      </div>
+    </div>
+
+    <div class="grid g2 reveal" style="margin-top:24px">
+      <div class="card">
+        <h4>Vom Wort zum Vektor</h4>
+        <ul class="bullets">
+          <li>Token = Wort oder Wortbruchstück, intern eine Zahl (Token-ID)</li>
+          <li>Die ID sagt noch nichts über Bedeutung – dafür kommt eine ganze Zahlenliste dazu: der Vektor</li>
+          <li>Kontextfenster heute bis 1 Mio. Token ≈ 750.000 Wörter</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Embedding-Modelle</h4>
+        <ul class="bullets">
+          <li>Eigene Modellklasse – nicht dasselbe wie ein Chat-LLM</li>
+          <li>Anbieter u. a. OpenAI, Google, Mistral, Cohere, Qwen, BAAI</li>
+          <li>Vergleich über das MTEB-Leaderboard</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="src reveal">Nachgebaute Ansicht des OpenAI-Tokenizers.</p>
+
+    <div class="note">
+      <p class="note-h">Sprechernotiz · 10:50–11:40</p>
+      <p>Demo-Tipp: Für einen Live-Vortrag den OpenAI-Tokenizer im Browser öffnen und einen deutschen Satz eintippen – der Effekt sitzt besser, wenn man tippt.</p>
+      <p>Kernbotschaft: Ein neuronales Netz versteht keine Buchstaben, nur Zahlen. Erst der Vektor macht aus der Zahl eine Bedeutung.</p>
+      <p>Zur Modellauswahl: Mistral kann bei Chat-LLMs nicht mit den Großen mithalten, hat aber bei OCR und Embeddings sehr starke Modelle. bge-m3 von BAAI ist die MIT-lizenzierte, deutschtaugliche Alternative, wenn nichts das Haus verlassen darf.</p>
+    </div>
+
+    <hr class="rule">
+
+    <!-- Slide 16 -->
+    <p class="eyebrow reveal">Phase 1 · Bedeutung und Zuschnitt</p>
+    <h2 class="title reveal">Bedeutung wird Geometrie – Dokumente werden Chunks</h2>
+
+    <div class="grid g2 reveal">
+      <div class="card card--flat">
+        <p class="chart-cap">Ähnliche Bedeutung liegt nah beieinander</p>
+        <svg class="vspace" viewBox="0 0 420 250" role="img" aria-label="Vektorraum: Hund und Katze liegen mit Kosinus-Ähnlichkeit 0,71 nah beieinander, Hund und Auto mit 0,65 weiter auseinander.">
+          <defs>
+            <pattern id="grid" width="52" height="42" patternUnits="userSpaceOnUse">
+              <path d="M52 0H0v42" fill="none" stroke="rgba(205,206,210,.08)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect x="8" y="8" width="404" height="234" rx="8" fill="rgba(6,20,25,.45)" stroke="rgba(205,206,210,.1)"/>
+          <rect x="8" y="8" width="404" height="234" rx="8" fill="url(#grid)"/>
+          <line x1="120" y1="112" x2="238" y2="66" stroke="#3FD4E0" stroke-width="1.5" opacity=".75"/>
+          <line x1="120" y1="112" x2="322" y2="188" stroke="#F5C97A" stroke-width="1.5" opacity=".6"/>
+          <circle cx="120" cy="112" r="16" fill="rgba(63,212,224,.15)"/><circle cx="120" cy="112" r="7" fill="#3FD4E0"/>
+          <circle cx="238" cy="66"  r="16" fill="rgba(63,212,224,.15)"/><circle cx="238" cy="66"  r="7" fill="#6FEFF5"/>
+          <circle cx="322" cy="188" r="16" fill="rgba(245,201,122,.15)"/><circle cx="322" cy="188" r="7" fill="#F5C97A"/>
+          <text x="104" y="108" text-anchor="end" fill="#F5F5F2" font-family="Inter,sans-serif" font-size="15" font-weight="600">Hund</text>
+          <text x="238" y="42" text-anchor="middle" fill="#F5F5F2" font-family="Inter,sans-serif" font-size="15" font-weight="600">Katze</text>
+          <text x="322" y="164" text-anchor="middle" fill="#F5F5F2" font-family="Inter,sans-serif" font-size="15" font-weight="600">Auto</text>
+          <rect x="150" y="78"  width="52" height="24" rx="4" fill="rgba(6,20,25,.85)" stroke="#3FD4E0"/>
+          <text x="176" y="95"  text-anchor="middle" fill="#6FEFF5" font-family="JetBrains Mono,monospace" font-size="13" font-weight="500">0,71</text>
+          <rect x="196" y="140" width="52" height="24" rx="4" fill="rgba(6,20,25,.85)" stroke="#F5C97A"/>
+          <text x="222" y="157" text-anchor="middle" fill="#F5C97A" font-family="JetBrains Mono,monospace" font-size="13" font-weight="500">0,65</text>
+        </svg>
+        <p class="src">Kosinus-Ähnlichkeit im Bedeutungsraum – vereinfacht auf 2 von 1.024 Dimensionen.</p>
+      </div>
+
+      <div class="card card--flat">
+        <p class="chart-cap">Ein Dokument wird in überlappende Stücke geschnitten</p>
+        <p class="small muted" style="margin-bottom:14px">QM-Handbuch · 44 Seiten · ein durchgehender Markdown-Text</p>
+        <div class="chunkbar">
+          <div><strong>Chunk 1</strong><span>1.000 Zeichen</span></div>
+          <div class="ov"></div>
+          <div><strong>Chunk 2</strong><span>1.000 Zeichen</span></div>
+          <div class="ov"></div>
+          <div><strong>Chunk 3</strong><span>1.000 Zeichen</span></div>
+          <div class="ov"></div>
+          <div><strong>Chunk 4</strong><span>1.000 Zeichen</span></div>
+        </div>
+        <ul class="bullets" style="margin-top:16px">
+          <li>Overlap = 100 Zeichen: der Satz an der Schnittkante bleibt in beiden Chunks</li>
+          <li>Recursive Character Text Splitter schneidet an Absätzen, nicht im Wort</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:24px">
+      <h4>Warum nicht das ganze Dokument auf einmal?</h4>
+      <p>Zwei Gründe: Jedes Embedding-Modell hat ein festes Token-Limit (z. B. 8.191 Token ≈ 12–15 Seiten) – ein 44-seitiges Handbuch passt nie hinein. Und ein einziger Gesamtvektor würde die Bedeutung einzelner Abschnitte zur Durchschnittsbedeutung verwässern; wichtige Sätze gehen darin unter.</p>
+    </div>
+
+    <p class="src reveal">Meinung: 50 % Overlap, wie oft empfohlen, ist Overkill und führt zurück in die Funes-Falle. Semantic Chunking mit null Overlap ist meist besser.</p>
+
+    <div class="note">
+      <p class="note-h">Sprechernotiz · 11:40–12:40</p>
+      <p>Links: Hund/Katze 0,71 gegen Hund/Auto 0,65. Vereinfachte Kosinus-Werte aus der Demo. Kernbotschaft: Bedeutung wird zu Geometrie – ähnliche Bedeutung heißt geometrische Nähe.</p>
+      <p>Rechts: Chunk Size 1.000 Zeichen, Overlap 100 Zeichen, Recursive Character Text Splitter. Der Splitter denkt mit und schneidet an Absätzen, nicht mitten im Wort.</p>
+      <p>Zum Overlap klar Position beziehen (siehe Fußnote) – das ist ein Punkt, an dem man sich von Standardberatung abgrenzt.</p>
+    </div>
+
+    <hr class="rule">
+
+    <!-- Slide 17 -->
+    <p class="eyebrow reveal">Phase 1 · Die Pipeline</p>
+    <h2 class="title reveal">Von der PDF zum durchsuchbaren Vektor</h2>
+
+    <div class="reveal">
+      <div class="flow">
+        <div class="step"><b>1</b><h5>OCR</h5><p>Mistral OCR wandelt jede PDF in sauberes, strukturiertes Markdown – auch Tabellen und Scans.</p></div>
+        <div class="step"><b>2</b><h5>Chunking</h5><p>Recursive Character Text Splitter, 1.000 Zeichen, schneidet an Absätzen statt im Wort.</p></div>
+        <div class="step"><b>3</b><h5>Overlap</h5><p>100 Zeichen Überlappung, damit an den Schnittkanten keine Aussage verloren geht.</p></div>
+        <div class="step"><b>4</b><h5>Embedding</h5><p>Jeder Chunk einzeln durch Mistral Embed → genau ein Vektor mit 1.024 Dimensionen.</p></div>
+        <div class="step step--end"><b>5</b><h5>Vektor-DB</h5><p>Upsert in Postgres/pgvector – sucht geometrische Nähe statt exakter Werte.</p></div>
+      </div>
+      <div class="flow-note">Einmalig vorab, danach automatisch für jedes neue Dokument – ohne das Modell neu zu trainieren.</div>
+    </div>
+
+    <div class="grid g3 reveal" style="margin-top:26px">
+      <div class="card"><h4>OCR ist nicht optional</h4><p>In der Praxis liegen Dokumente fast nie als sauberer Text vor: Tabellen, Scans, technische Zeichnungen. Simple Textextraktion scheitert daran.</p></div>
+      <div class="card"><h4>Chunk-Grenzen entscheiden</h4><p>An der Schnittkante geht sonst genau der Satz verloren, der die Frage beantwortet hätte. Deshalb Overlap oder semantisches Schneiden.</p></div>
+      <div class="card"><h4>Ein Vektor pro Chunk</h4><p>Jeder Chunk läuft einzeln durch das Embedding-Modell. 6 PDFs ergaben in der Demo 638 Chunks – und damit 638 Vektoren.</p></div>
+    </div>
+
+    <div class="note">
+      <p class="note-h">Sprechernotiz · 12:40–13:30</p>
+      <p>Die Kern-Techfolie. Ruhig Schritt für Schritt durchgehen und bei jedem Schritt sagen, was passiert, wenn man ihn weglässt.</p>
+      <p>Für OCR ist Mistral OCR aktuell eines der besten Modelle. Docling (MIT) ist die Open-Source-Alternative, wenn nichts das Haus verlassen darf.</p>
+    </div>
+
+    <hr class="rule">
+
+    <!-- Slide 18 -->
+    <p class="eyebrow reveal">Phase 1 · Umsetzung</p>
+    <h2 class="title reveal">So sieht diese Pipeline im Workflow-Tool aus</h2>
+
+    <div class="wf reveal">
+      <div class="wf-bar"><strong>Kurs · Indexierung</strong><span class="pill">● Active</span></div>
+      <div class="wf-body">
+        <div class="wf-nodes">
+          <div class="wf-node start">▶ Form-Trigger PDF-Upload</div>
+          <div class="wf-node">Mistral OCR</div>
+          <div class="wf-node">Code · Markdown fügen</div>
+          <div class="wf-node hl">Supabase Vector Store Insert</div>
+        </div>
+        <div class="wf-sub">
+          <div>Default Data Loader</div>
+          <div>Recursive Character Text Splitter · 1.000 / 100</div>
+          <div>Mistral Embed · 1.024 Dim.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g2 reveal" style="margin-top:24px">
+      <div class="card"><h4>Warum das visuell und nicht als Code?</h4><p>Nur zur Erklärbarkeit im Team. Technisch lässt sich alles auch direkt coden – im produktisierten Kern gehört ein Workflow-Tool aus Lizenzgründen ohnehin nicht hinein.</p></div>
+      <div class="card"><h4>Die Sub-Knoten sind der eigentliche Hebel</h4><p>Data Loader, Text Splitter (1.000 / 100) und Embedding-Modell hängen am Vector-Store-Knoten. Genau dort stellen Sie Qualität, Kosten und Latenz ein.</p></div>
+    </div>
+
+    <p class="src reveal">Nachgebaute Ansicht des Indexierungs-Workflows aus dem Videokurs.</p>
+
+    <div class="note">
+      <p class="note-h">Sprechernotiz · 13:30–14:05</p>
+      <p>Botschaft: Das ist kein Konzernprojekt. Der komplette Workflow wurde in der Demo in wenigen Prompts aufgebaut – ohne visuelles Zusammenklicken und ohne selbst zu programmieren.</p>
+      <p>Wenn ein IT-Publikum fragt: Ja, im Produktivsystem baut man das als FastAPI-Service mit Worker-Queue. Das Workflow-Tool ist Erklärungs- und Ops-Werkzeug, nicht der Kern.</p>
+    </div>
+
+    <hr class="rule">
+
+    <!-- Slide 19 -->
+    <p class="eyebrow reveal">Phase 1 · Der Speicher</p>
+    <h2 class="title reveal">Wo die Vektoren liegen – und was Sie dort entscheiden</h2>
+
+    <div class="card card--flat reveal">
+      <div class="grid g4" style="gap:14px;margin-bottom:20px">
+        <div><p class="chart-cap" style="margin-bottom:4px">Table Editor</p><p class="mono" style="font-size:15px;color:var(--fg-1)">public.kurs_documents</p></div>
+        <div><p class="chart-cap" style="margin-bottom:4px">Rows</p><p class="mono" style="font-size:15px;color:var(--glow-aqua)">638</p></div>
+        <div><p class="chart-cap" style="margin-bottom:4px">Vektor-Dim.</p><p class="mono" style="font-size:15px;color:var(--glow-aqua)">1.024</p></div>
+        <div><p class="chart-cap" style="margin-bottom:4px">Index</p><p class="mono" style="font-size:15px;color:var(--glow-aqua)">HNSW / pgvector</p></div>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>id</th><th>content</th><th>metadata</th><th>embedding vector(1024)</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">1</td><td>Die Geschäftsführung trägt die Verantwortung für die Sicherheitsarchitektur.</td><td class="muted small">IT-Datenschutz.pdf · S. 3</td><td class="mono">[0.0231, -0.0084, 0.0917, …]</td></tr>
+            <tr><td class="mono">2</td><td>Meldung einer Datenpanne: maximal 6 Stunden nach Entdeckung, schriftlich …</td><td class="muted small">IT-Datenschutz.pdf · S. 7</td><td class="mono">[-0.0142, 0.0663, -0.0209, …]</td></tr>
+            <tr><td class="mono">3</td><td>Interne Audits werden mindestens einmal jährlich je Prozess durchgeführt.</td><td class="muted small">QM-Handbuch.pdf · Abs. 8.4</td><td class="mono">[0.0508, 0.0117, -0.0731, …]</td></tr>
+            <tr><td class="mono">4</td><td>Schmiermittel NMK 240C: Klüber GEM 1220N, Füllmenge 2,1 l.</td><td class="muted small">Produktkatalog.pdf · S. 41</td><td class="mono">[0.0076, -0.0455, 0.0288, …]</td></tr>
+            <tr><td class="mono">5</td><td>Urlaubsanspruch Dreischichtfertigung: 32 Arbeitstage pro Jahr.</td><td class="muted small">Personalhandbuch.pdf · S. 12</td><td class="mono">[-0.0390, 0.0244, 0.0601, …]</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="src">638 Chunks aus 6 PDFs · jede Zeile ist ein Chunk plus sein Vektor. Nachgebaute Ansicht der Vektortabelle. Bekannte Vertreter: Pinecone, Qdrant – oder pgvector, das eine bestehende Postgres-Datenbank um diese Funktion erweitert.</p>
+    </div>
+
+    <div class="grid g2 reveal" style="margin-top:24px">
+      <div class="card"><h4>Dimensionen: der unterschätzte Trade-off</h4><p>Mehr Dimensionen bilden feinere Bedeutungsunterschiede ab – kosten aber Speicher, Rechenzeit pro Suche und damit Latenz im Chat. Dasselbe Modell gibt es oft in 1.024 und 384.</p></div>
+      <div class="card"><h4>Die Lock-in-Falle</h4><p>All-in-one-RAG-Angebote großer Cloud-Anbieter klingen verlockend – Ihre Vektoren bekommen Sie dort nie sauber heraus. Open-Source-Basis wählen, die Sie im Zweifel selbst hosten.</p></div>
+    </div>
+
+    <div class="note">
+      <p class="note-h">Sprechernotiz · 14:05–14:50</p>
+      <p>Warum keine normale SQL-Datenbank: Sie kann nur exakte Werte suchen. Bei einer 1.024-dimensionalen Zahlenliste gibt es niemals eine exakte Übereinstimmung – gesucht wird geometrische Nähe.</p>
+      <p>Lock-in deutlich formulieren: Nicht wegen der Qualität abraten, sondern wegen der Exit-Kosten. Gegenbeispiel: Supabase basiert auf Postgres, ist Open Source und nutzt pgvector – fällt der Anbieter weg, hosten Sie es selbst.</p>
+      <p>Die drei Stellschrauben (Chunk-Größe, Dimensionen, Speicherort) sind genau das, wonach Sie einen Anbieter fragen sollten. Wer darauf keine Antwort hat, hat die Pipeline nicht selbst gebaut.</p>
+    </div>
+
+    <hr class="rule">
+
+    <!-- Slide 20 -->
+    <p class="eyebrow reveal">Phase 2 · Live bei jeder Frage</p>
+    <h2 class="title reveal">Was passiert, wenn jemand eine Frage stellt</h2>
+
+    <div class="reveal">
+      <div class="flow">
+        <div class="step"><b>1</b><h5>Frage → Vektor</h5><p>Dieselbe Frage durch dasselbe Embedding-Modell wie bei der Indexierung.</p></div>
+        <div class="step"><b>2</b><h5>Semantisch</h5><p>pgvector liefert die 3–10 nächsten Vektoren samt Original-Chunks.</p></div>
+        <div class="step"><b>3</b><h5>Hybrid + RRF</h5><p>Parallel BM25; beide Trefferlisten per Reciprocal Rank Fusion zusammengeführt.</p></div>
+        <div class="step"><b>4</b><h5>Reranking</h5><p>Cohere Rerank liest Frage und Chunk paarweise – aus 20–50 werden 3–4.</p></div>
+        <div class="step step--end"><b>5</b><h5>Antwort</h5><p>Claude erhält Frage plus Belege und antwortet mit Quelle und Seitenzahl.</p></div>
+      </div>
+      <div class="flow-note">Läuft live bei jeder einzelnen Frage – Latenz ist hier Produktqualität.</div>
+    </div>
+
+    <div class="callout reveal">
+      <p>Regel Nr. 1: Im Retrieval immer dasselbe Embedding-Modell wie in der Indexierung.</p>
+    </div>
+
+    <div class="grid g2 reveal" style="margin-top:24px">
+      <div class="card"><p>Wird das Modell getauscht, muss der komplette Wissensbestand neu indexiert werden – ein Grund mehr, die Pipeline im eigenen Haus zu haben.</p></div>
+      <div class="card"><h4>Reifegrad-Merkhilfe</h4><p>Nur Schritt 1–2 = Naive RAG. Plus Schritt 3–4 = Advanced RAG. Ein Agent, der selbst entscheidet, wie und wie oft er sucht = Agentic RAG.</p></div>
+    </div>
+
+    <div class="note">
+      <p class="note-h">Sprechernotiz · 14:50–15:35</p>
+      <p>RRF (Reciprocal Rank Fusion) erklären, weil man den Begriff überall liest: Es ist nichts anderes als das mathematische Zusammenführen zweier Trefferlisten zu einer gemeinsamen Reihenfolge.</p>
+      <p>Qualitätsargument für den letzten Schritt: Das LLM kann angeben, aus welchem Abschnitt oder von welcher Seite ein Satz stammt. Genau das macht die Antwort für ein Unternehmen überhaupt verwertbar.</p>
+    </div>
+
+    <hr class="rule">
+
+    <!-- Slide 21 -->
+    <p class="eyebrow reveal">Der größte Qualitätssprung</p>
+    <h2 class="title reveal">Warum semantische Suche allein nicht reicht</h2>
+
+    <div class="grid g2 reveal">
+      <div class="card card--flat">
+        <p class="chart-cap" style="color:var(--signal-alert)">Nur semantische Suche</p>
+        <ul class="rank">
+          <li><b>1</b>Schneckenrad, gehärtet – Baureihe NMK<span class="id">ID 281</span></li>
+          <li><b>2</b>Schneckengetriebe, Zubehörsatz<span class="id">ID 305</span></li>
+          <li class="hit-bad"><b>3</b>Schneckenradsatz NMK 240C<span class="id">ID 283</span></li>
+          <li><b>4</b>Zahnradpaar, Modul 2<span class="id">ID 297</span></li>
+          <li><b>5</b>Radsatz-Dokumentation, allgemein<span class="id">ID 262</span></li>
+        </ul>
+        <p class="verdict bad">✕ Treffer auf Platz 3 – fällt aus den Top 2 und damit aus der Antwort</p>
+      </div>
+      <div class="card card--flat">
+        <p class="chart-cap" style="color:var(--signal-ok)">Hybrid Search (semantisch + BM25)</p>
+        <ul class="rank">
+          <li class="hit-good"><b>1</b>Schneckenradsatz NMK 240C<span class="id">ID 283</span></li>
+          <li><b>2</b>Schneckenrad, gehärtet – Baureihe NMK<span class="id">ID 281</span></li>
+          <li><b>3</b>Schneckengetriebe, Zubehörsatz<span class="id">ID 305</span></li>
+          <li><b>4</b>Radsatz-Dokumentation, allgemein<span class="id">ID 262</span></li>
+          <li><b>5</b>Zahnradpaar, Modul 2<span class="id">ID 297</span></li>
+        </ul>
+        <p class="verdict good">✓ Treffer auf Platz 1 – exakte Artikelnummer schlägt Bedeutungsnähe</p>
+      </div>
+    </div>
+
+    <div class="grid g3 reveal" style="margin-top:24px">
+      <div class="card"><h4>Semantische Suche</h4><p>Stark bei Bedeutungsähnlichkeit, unscharfen Fragen, Synonymen. Schwach bei exakten Begriffen: Eigennamen, Artikelnummern, Fachtermini.</p></div>
+      <div class="card"><h4>BM25 (lexikalisch)</h4><p>„Best Matching 25“, die modernste Form der Stichwortsuche. Bewertet Häufigkeit im Chunk, Seltenheit im Gesamtkorpus und Chunk-Länge.</p></div>
+      <div class="card"><h4>Reranking</h4><p>Aus der Vorauswahl von 20–50 Chunks liest ein eigenes Modell jedes Paar aus Frage und Chunk und bewertet die Relevanz. Übrig bleiben 3–4.</p></div>
+    </div>
+
+    <div class="flow-note reveal" style="margin-top:20px">Ein Chunk, der semantisch passt UND die exakten Begriffe enthält, gewinnt fast immer gegen einen, der nur in einer Dimension punktet.</div>
+
+    <div class="note">
+      <p class="note-h">Sprechernotiz · 15:35–16:25</p>
+      <p>Wenn die Zeit knapp wird: Diese Folie NICHT kürzen. Hybrid Search plus Reranking ist der Schritt von „nett“ zu „produktiv einsetzbar“.</p>
+      <p>Technisch ist Hybrid Search in einer Postgres-Umgebung letztlich eine SQL-Function: pgvector für semantisch, tsvector für lexikalisch, beide parallel auf denselben Chunks, dann RRF.</p>
+      <p>Reranking-Modelle: Cohere Rerank als Dienst, bge-reranker-v2-m3 (MIT) für den Selbstbetrieb.</p>
+    </div>
+
+    <hr class="rule">
+
+    <!-- Slide 22 -->
+    <p class="eyebrow reveal">Phase 2 · Umsetzung</p>
+    <h2 class="title reveal">Der fertige Wissens-Chatbot</h2>
+
+    <div class="wf reveal">
+      <div class="wf-bar"><strong>Kurs · Chatbot</strong><span class="pill">● Active</span></div>
+      <div class="wf-body">
+        <div class="wf-nodes">
+          <div class="wf-node start">▶ Chat Trigger</div>
+          <div class="wf-node">Mistral Embed</div>
+          <div class="wf-node hl">Hybrid Search SQL Function</div>
+          <div class="wf-node">Cohere Rerank</div>
+          <div class="wf-node end">Claude über OpenRouter</div>
+        </div>
+        <div class="wf-sub">
+          <div>match_documents() · pgvector</div>
+          <div>websearch_to_tsquery() · BM25</div>
+          <div>Reciprocal Rank Fusion</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g3 reveal" style="margin-top:24px">
+      <div class="card"><h4>Belegte Antwort</h4><p>„Maximal 6 Stunden nach Entdeckung der Datenpanne, schriftlich über Formular NMK-SI-11“ – mit Quelle und den verwendeten Chunks.</p></div>
+      <div class="card"><h4>Auch über Dokumente hinweg</h4><p>„Neu in der Dreischichtfertigung – wie viele Urlaubstage und welche Zuschläge?“ kombiniert Personalhandbuch, Zulagen und Schichtmodelle.</p></div>
+      <div class="card"><h4>Frontend ist Nebensache</h4><p>Teams, Slack, eigene Website oder Chat-UI – die Pipeline bleibt dieselbe. Der Aufwand liegt im Rollen- und Zugriffsmanagement.</p></div>
+    </div>
+
+    <p class="src reveal">Nachgebaute Ansicht des Chatbot-Workflows: Frage → Embedding → Hybrid Search → Reranking → Antwort mit Quellenangabe.</p>
+
+    <div class="note">
+      <p class="note-h">Sprechernotiz · 16:25–17:05</p>
+      <p>Beispielantworten aus der Demo nennen, weil sie prüfbar sind. Die Mehrdokument-Frage (Dreischichtfertigung, 32 Arbeitstage) überzeugt am meisten – dafür müssen Chunks aus drei Quellen kombiniert werden. Genau dort zeigen Hybrid Search und Reranking ihre Stärke.</p>
+    </div>
+
+    <hr class="rule">
+
+    <!-- Slide 23 -->
+    <p class="eyebrow reveal">Reifegrade &amp; Alternativen</p>
+    <h2 class="title reveal">Drei Stufen – und wann ein Graph besser ist</h2>
+
+    <div class="card card--flat reveal">
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Stufe</th><th>Was drinsteckt</th><th>Einsatz</th></tr></thead>
+          <tbody>
+            <tr><td class="k">Naive RAG</td><td>Nur semantische Suche</td><td>Schnell gebaut, in der Praxis oft zu ungenau</td></tr>
+            <tr class="is-marked"><td class="k">Advanced RAG</td><td>Hybrid Search + Reranking</td><td>Der Standard für ernsthafte Produktivsysteme</td></tr>
+            <tr><td class="k">Agentic RAG</td><td>Agent statt einzelnem LLM-Aufruf</td><td>Komplexe, mehrstufige Anfragen</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:24px">
+      <h4>Knowledge Graph &amp; GraphRAG</h4>
+      <p>Speichert Wissen nicht als Textstücke mit Vektoren, sondern als Netz aus Entitäten und Beziehungen: <span class="mono">„Interne Audits“ → „Abschnitt 8.4“ → „QM-System nach ISO 9001“ → „QM-Handbuch“</span>. Massiv überlegen, wenn eine Frage mehrere logische Sprünge macht – etwa: Welcher Mitarbeiter war 2023 für ein Projekt bei Kunde X verantwortlich, in dem ein Vertrag mit Force-Majeure-Klausel zum Einsatz kam?</p>
+    </div>
+
+    <div class="flow-note reveal" style="margin-top:20px">Ehrliche Einordnung: Graph-Ansätze klingen bestechend logisch und scheitern in der Praxis oft an Komplexität und Wartungsaufwand. Am Ende gewinnen die smarten, aber simplen Lösungen.</div>
+
+    <div class="note">
+      <p class="note-h">Sprechernotiz · 17:05–17:45</p>
+      <p>Die drei Stufen sind das Reifegradmodell für die interne Diskussion: Wo stehen wir, wo wollen wir hin?</p>
+      <p>GraphRAG wird vor allem von Microsoft vorangetrieben: Ein LLM extrahiert Entitäten und Beziehungen und baut daraus parallel zu den Vektoren einen Graphen. Aber: Viele Berater machen das Thema unnötig kompliziert. Für den Einstieg reicht Advanced RAG praktisch immer.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= KAPITEL 3 ================= -->
+<section class="chapter">
+  <div class="wrap">
+    <div class="chapter-txt">
+      <p class="kicker">Kapitel 3</p>
+      <h2>Umsetzung &amp; Praxis</h2>
+      <p>Der konkrete Stack, typische Use Cases – und wann Sie RAG bewusst NICHT einsetzen.</p>
+    </div>
+    <img src="assets/nn-stern-gold.png" alt="" aria-hidden="true">
+  </div>
+</section>
+
+<section class="sec" id="praxis">
+  <div class="wrap">
+
+    <!-- Slide 25 -->
+    <p class="eyebrow reveal">Umsetzung</p>
+    <h2 class="title reveal">Ein kompletter Stack – ohne eine Zeile Code</h2>
+
+    <div class="card card--flat reveal">
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Schicht</th><th>Werkzeug</th><th>Warum</th></tr></thead>
+          <tbody>
+            <tr><td class="k">Orchestrierung</td><td class="k">Claude Code / Codex</td><td>Baut die Workflows per Prompt statt per Klick</td></tr>
+            <tr><td class="k">Workflow-Layer</td><td class="k">n8n über MCP</td><td>Visuell nachvollziehbar im Team, im Produktkern ersetzt</td></tr>
+            <tr><td class="k">OCR</td><td class="k">Mistral OCR</td><td>PDF → sauberes Markdown, auch Tabellen und Scans</td></tr>
+            <tr><td class="k">Embeddings</td><td class="k">Mistral Embed · 1.024 Dim.</td><td>Selbstbetrieb: bge-m3 (MIT, mehrsprachig, deutschtauglich)</td></tr>
+            <tr class="is-marked"><td class="k">Speicher</td><td class="k">Postgres + pgvector</td><td>Open Source, selbst hostbar – kein Vektor-Lock-in</td></tr>
+            <tr><td class="k">Reranking</td><td class="k">Cohere Rerank</td><td>Letzte Relevanzstufe vor dem LLM (oder bge-reranker-v2-m3)</td></tr>
+            <tr><td class="k">Antwortmodell</td><td class="k">Claude über Gateway</td><td>Modell pro Aufgabe wählbar, Region und Budget steuerbar</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid g2 reveal" style="margin-top:24px">
+      <div class="card card--accent"><h4>Ergebnis der Demo</h4><p class="mono" style="font-size:16px;color:var(--glow-aqua);margin-top:8px">6 PDFs → 638 Chunks → 638 Vektoren</p><p style="margin-top:8px">vollständig indexiert und abfragbar.</p></div>
+      <div class="card"><h4>DSGVO-kritische Umgebungen</h4><p>Für DSGVO-kritische Umgebungen lässt sich jede Zeile durch eine permissiv lizenzierte, selbst gehostete Variante ersetzen.</p></div>
+    </div>
+
+    <div class="note">
+      <p class="note-h">Sprechernotiz · 17:55–18:35</p>
+      <p>Botschaft: Das ist kein Konzernprojekt. Der komplette Stack wurde in der Demo in wenigen Prompts aufgebaut.</p>
+      <p>Die rechte Spalte ist die eigentliche Botschaft: Für jede Schicht gibt es eine austauschbare, permissiv lizenzierte Alternative. Genau das ist der Unterschied zwischen einem Piloten und einem Produkt.</p>
+    </div>
+
+    <hr class="rule">
+
+    <!-- Slide 26 -->
+    <p class="eyebrow reveal">Use Cases</p>
+    <h2 class="title reveal">Was Sie damit konkret bauen</h2>
+
+    <div class="grid g3 reveal">
+      <div class="card"><span class="num">1</span><h4>Wissens-Chatbot</h4><p>Antwortet mit Quelle und verwendeten Chunks – Meldefristen, Schmiermittel und Füllmengen, Prüfvorgaben.</p></div>
+      <div class="card"><span class="num">2</span><h4>Onboarding-Agent</h4><p>Eigener Agent pro Abteilung mit definierten Wissensordnern, Startnachricht, Beispiel-Prompts und niedriger Kreativität.</p></div>
+      <div class="card"><span class="num">3</span><h4>Vertriebs-Bot</h4><p>SQL plus semantische Suche: mit den eigenen Unternehmenszahlen chatten statt Reports zu bauen.</p></div>
+    </div>
+
+    <div class="grid g-2-1 reveal" style="margin-top:24px">
+      <div class="card card--flat">
+        <h4>Voice-Agent: RAG unter Zeitdruck</h4>
+        <p>Telefonassistenten arbeiten intern ebenfalls mit RAG – die Kette muss nur deutlich schneller sein. Das Umschreiben der Frage kostete bei ElevenLabs 80 % der Latenz; gelöst wurde es, indem mehrere Modelle parallel laufen und die schnellste Antwort gewinnt.</p>
+        <p class="src">Wichtig: In Voice-Tools immer bereinigtes Markdown hochladen, keine PDFs – die meisten haben keine gute OCR-Stufe.</p>
+      </div>
+      <div class="card card--flat">
+        <p class="chart-cap">Latenz in ms</p>
+        <div class="chart">
+          <div class="bars">
+            <div class="bar"><em>326</em><i data-h="100"></i></div>
+            <div class="bar is-hot"><em>155</em><i data-h="48"></i></div>
+          </div>
+          <div class="bar-lbls"><span>vorher</span><span>nach Optimierung</span></div>
+        </div>
+        <p class="src">Unter etwa 200 ms wirkt ein Telefongespräch flüssig – darüber bricht der Gesprächsfluss.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <p class="note-h">Sprechernotiz · 18:35–19:15</p>
+      <p>Der eigentliche Aufwand liegt nicht im Bot, sondern im Ausrollen: Zugriffsberechtigungen, Rollenmanagement, Abteilungsordner. Das ist die Stelle, an der Projekte hängen bleiben.</p>
+      <p>Die Latenz-Zahlen sind ein gutes Argument für technisches Publikum: 326 ms auf 155 ms, indem mehrere LLMs parallel laufen und die schnellste Antwort gewinnt. Löblich, wie offen ElevenLabs das dokumentiert hat.</p>
+    </div>
+
+    <hr class="rule">
+
+    <!-- Slide 27 -->
+    <p class="eyebrow reveal">Die wichtigste Folie</p>
+    <h2 class="title reveal">RAG ist kein Allheilmittel</h2>
+
+    <div class="card card--flat reveal">
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Ohne RAG – direkt ins Kontextfenster</th><th>Mit RAG – Wissensspeicher aufbauen</th></tr></thead>
+          <tbody>
+            <tr><td>Ein bis zehn Dokumente, z. B. ein 20-seitiger Vertrag</td><td>Dutzende, hunderte oder tausende Dokumente</td></tr>
+            <tr><td>Einmalige Frage, kein Dauerbetrieb</td><td>Wiederkehrender Anwendungsfall im Dauerbetrieb</td></tr>
+            <tr><td>Exakte Datenextraktion: Parteien, Datum, Ausweisdaten</td><td>Wissen ändert sich laufend, z. B. über SharePoint</td></tr>
+            <tr><td>Alles, was ins Kontextfenster passt (bis 1 Mio. Token)</td><td>Suche über viele Dokumente: In welchem Vertrag steht was?</td></tr>
+            <tr><td>RAG würde hier nur Komplexität und Fehlerquellen addieren</td><td>Alles mitzusenden wäre zu teuer und zu langsam</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="callout reveal">
+      <p>Faustregel: erst ins LLM laden. RAG nur, wenn es zu groß wird, sich wiederholt oder sich laufend ändert.</p>
+    </div>
+
+    <div class="grid g2 reveal" style="margin-top:24px">
+      <div class="card"><p>Selbst Anthropic aktiviert die Suche in Projekten erst, wenn der Kontext überläuft.</p></div>
+      <div class="card"><h4>Und eine Warnung</h4><p>Öffentliche Notebook-Tools führen in den Standard- und Gratisplänen laut Datenschutzerklärung menschliche Reviews durch. Für Firmenwissen ist das fahrlässig – für neutrale Recherche in Ordnung.</p></div>
+    </div>
+
+    <div class="note">
+      <p class="note-h">Sprechernotiz · 19:15–20:00</p>
+      <p>Hier unterscheiden Sie sich von Verkäufern: Sie erklären, wann man das NICHT braucht.</p>
+      <p>Beispiele aus der Demo: Ein 20-seitiger Vertrag – Frage nach Vertragsparteien und Abschlussdatum. Das erledigt selbst ein kleines Modell direkt im Kontextfenster korrekt, mit Seitenangabe. Ebenso eine Datenextraktion aus einem Sozialversicherungsausweis: dieses Dokument würde man explizit NICHT in den Wissensspeicher laden.</p>
+      <p>Gegenbeispiel für den RAG-Fall: 300 Verträge, Frage „finde alle, in denen US-Recht statt englisches Recht vereinbart ist“. Eine Suche über viele Dokumente hinweg – genau dort gehört RAG hin.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= KAPITEL 4 ================= -->
+<section class="chapter">
+  <div class="wrap">
+    <div class="chapter-txt">
+      <p class="kicker">Kapitel 4</p>
+      <h2>Monetarisierung</h2>
+      <p>Wie aus diesem Wissen Umsatz, Gehalt oder ein Wettbewerbsvorteil wird.</p>
+    </div>
+    <img src="assets/nn-stern-gold.png" alt="" aria-hidden="true">
+  </div>
+</section>
+
+<section class="sec" id="monetarisierung">
+  <div class="wrap">
+
+    <p class="eyebrow reveal">Monetarisierung</p>
+    <h2 class="title reveal">Drei Wege – je nach Ausgangslage</h2>
+
+    <div class="grid g3 reveal">
+      <div class="card">
+        <span class="num">1</span><h4>Angestellte</h4>
+        <p>Der naheliegendste Weg, sich intern als KI-Verantwortlicher zu positionieren – nicht mit Spielerei, sondern mit einem System, das jedes Unternehmen in den nächsten 12 Monaten ohnehin einführen muss.</p>
+        <p style="margin-top:14px;color:var(--glow-aqua);font-size:14.5px">Wer es zuerst aufsetzt, wird befördert oder kann sich den Arbeitgeber aussuchen.</p>
+      </div>
+      <div class="card">
+        <span class="num">2</span><h4>Selbstständige &amp; Agenturen</h4>
+        <p>Der wohl beste B2B-Use-Case der nächsten Jahre – und kaum jemand redet darüber. Während der Markt bei Voice-Agents und „KI-Mitarbeitern“ längst gesättigt ist, braucht das jedes Unternehmen.</p>
+        <p style="margin-top:14px;color:var(--glow-aqua);font-size:14.5px">Fünf- bis siebenstellige Budgets, sobald der Mehrwert glasklar auf dem Tisch liegt.</p>
+      </div>
+      <div class="card">
+        <span class="num">3</span><h4>Unternehmer</h4>
+        <p>Nicht blind das erstbeste Tool einführen. Die teuerste Variante ist nicht Nichtstun, sondern ein halbwertiges System oder ein Lock-in, aus dem Sie nicht mehr herauskommen.</p>
+        <p style="margin-top:14px;color:var(--glow-aqua);font-size:14.5px">Erst Bestandsaufnahme, dann die zwei bis drei Use Cases mit dem größten Hebel.</p>
+      </div>
+    </div>
+
+    <div class="callout reveal">
+      <p>Sie verkaufen keinen Hype und kein Tool, sondern Infrastruktur – die so schnell geschäftskritisch wird wie ERP-Systeme und Intranets vor 20 Jahren.</p>
+    </div>
+
+    <div class="note">
+      <p class="note-h">Sprechernotiz · 20:05–20:45</p>
+      <p>Je nach Publikum eine Spalte betonen, die anderen nur nennen.</p>
+      <p>Markteinschätzung als Argument: Dieses Wissen liegt aktuell bei weit unter einem Prozent – im Verhältnis zu einer Nachfrage, die praktisch jedes Unternehmen hat.</p>
+      <p>Bei Unternehmer-Publikum den letzten Punkt betonen: Bestandsaufnahme zuerst. Wo liegt das Wissen? In welchem Zustand? Welche zwei bis drei Use Cases bringen den größten Hebel?</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= FAHRPLAN ================= -->
+<section class="sec sec--alt" id="fahrplan">
+  <div class="wrap">
+
+    <p class="eyebrow reveal">Nächste Schritte</p>
+    <h2 class="title reveal">Ihr Fahrplan für die nächsten 30 Tage</h2>
+
+    <div class="reveal">
+      <div class="flow flow-4">
+        <div class="step"><b>1</b><h5>Bestandsaufnahme</h5><p>Wo liegt das Wissen? In welchem Zustand? Wer hält kritisches Wissen ausschließlich im Kopf?</p></div>
+        <div class="step"><b>2</b><h5>Zwei Use Cases wählen</h5><p>Größter Hebel, kleinster Widerstand. Typisch: Onboarding und ein Fach-Wissensassistent.</p></div>
+        <div class="step"><b>3</b><h5>Pipeline aufsetzen</h5><p>Advanced RAG: OCR → Chunking → Embeddings → pgvector → Hybrid Search → Reranking.</p></div>
+        <div class="step step--end"><b>4</b><h5>Messen &amp; ausrollen</h5><p>Trefferqualität an echten Fragen prüfen, dann Rollen und Zugriffe sauber aufsetzen.</p></div>
+      </div>
+    </div>
+
+    <div class="card card--accent reveal" style="margin-top:30px">
+      <h4>Die Kernbotschaft</h4>
+      <p>KI-Wissensmanagement ist kein Hype und kein Modell, das bald veraltet ist – es ist gesunder Menschenverstand. Genau deshalb machen es so wenige. Während sich alles auf die neuesten Tools stürzt, bleibt der eigentliche Engpass unter dem Radar: der produktive Zugriff auf das eigene Wissen.</p>
+    </div>
+
+    <div class="note">
+      <p class="note-h">Sprechernotiz · 20:45–21:10</p>
+      <p>Die vier Schritte sind das, was mitgenommen werden soll. Wenn nur eine Folie abfotografiert wird, ist es diese.</p>
+      <p>Schritt 4 nicht unterschlagen: Trefferqualität an echten Fragen aus dem Alltag messen, nicht an Demofragen. Rollen- und Zugriffsmanagement ist der Punkt, an dem die meisten Projekte hängen bleiben – nicht die Pipeline.</p>
+    </div>
+
+    <hr class="rule">
+
+    <!-- Slide 31 -->
+    <p class="eyebrow reveal">Vielen Dank</p>
+    <h3 class="sub reveal" style="font-size:clamp(28px,4.5vw,48px);max-width:18ch">Die größte unentdeckte Chance der nächsten Jahre</h3>
+    <p class="lead reveal" style="margin-top:20px">
+      Fast jedes ernsthafte KI-Projekt scheitert heute am produktiven Zugriff auf das eigene Wissen.
+      Wer diesen Engpass löst, hat den besten Einstiegspunkt, um KI im Unternehmen wirklich gewinnbringend auszurollen.
+    </p>
+
+    <div class="btns reveal">
+      <a class="btn" href="https://neural-nautic.vercel.app/kontakt">KI-Check buchen <span aria-hidden="true">→</span></a>
+      <a class="btn ghost" href="#start">Von vorn <span aria-hidden="true">↑</span></a>
+    </div>
+
+    <div class="note">
+      <p class="note-h">Sprechernotiz · 21:10 · Abschluss &amp; Fragen</p>
+      <p>Schlusssatz: Es ist kein Hype, keine spektakuläre Schlagzeile und kein Modell, das bald wieder veraltet ist – es ist einfach nur gesunder Menschenverstand. Und genau das ist der Grund, weshalb es so wenige tun.</p>
+      <p><strong style="color:var(--fg-2)">Vorbereitete Antworten auf die häufigsten Rückfragen:</strong></p>
+      <ul>
+        <li><strong>Was kostet das?</strong> → Abhängig von Dokumentenmenge und Latenzanspruch; die Stellschrauben aus „Der Speicher“ bestimmen die Kosten. Ein Pilot auf eigener Infrastruktur liegt im niedrigen dreistelligen Bereich pro Monat.</li>
+        <li><strong>Wie lange dauert es?</strong> → Erster produktiver Use Case in Wochen, nicht Monaten. Das Ausrollen dauert länger als die Pipeline.</li>
+        <li><strong>Ist das DSGVO-konform?</strong> → Machbar, wenn Sie Speicher und Modellanbindung selbst kontrollieren – bis hin zu lokalen Modellen. Organisatorisches (AVV, Verarbeitungsverzeichnis, Löschkonzept) gehört dazu und ist nicht durch Technik allein gelöst.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-in">
+      <div class="ftr-brand">
+        <img src="assets/nn-stern.png" alt="">
+        <span>NeuralNautic</span>
+      </div>
+      <nav class="ftr-links">
+        <a href="https://neural-nautic.vercel.app/">Website</a>
+        <a href="https://neural-nautic.vercel.app/leistungen">Leistungen</a>
+        <a href="https://neural-nautic.vercel.app/kontakt">Kontakt</a>
+        <a href="https://neural-nautic.vercel.app/impressum">Impressum</a>
+        <a href="https://neural-nautic.vercel.app/datenschutz">Datenschutz</a>
+      </nav>
+    </div>
+    <p class="ftr-note">
+      Komplettkurs KI-Wissensmanagement · NeuralNautic · spring.gate BDM-Profis · Vortragsdauer ca. 20 Minuten.<br>
+      Hinweis: Alle Studienzahlen stammen 1:1 aus dem zugrunde liegenden Videokurs (Atlassian 2025, McKinsey State of AI,
+      Statistisches Bundesamt, KfW-Nachfolgemonitoring) und wurden nicht gegengeprüft. Workflow- und Datenbankansichten
+      sind Nachbauten zur Erklärung, keine Screenshots produktiver Systeme.
+    </p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
