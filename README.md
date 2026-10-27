@@ -42,7 +42,10 @@ beide Paletten ausdrücklich.
 
 Die Logos in `assets/` stammen unverändert aus der zentralen Ablage
 `ObsidianVault/Ressourcen/Brand-Assets/neuralnautic/`. Sie werden nicht nachgebaut,
-nicht umgefärbt und nicht neu generiert.
+nicht umgefärbt und nicht neu generiert. Stern seit 27.10.2026:
+`nn-stern-2026-10-kompass.png` (Kopf, Kapitelmarken, Footer); `favicon.ico` und
+`nn-stern-kompass-apple-180.png` aus `neuralnautic/abgeleitet/`. Die Gold-Fassung des alten
+Sterns an den Kapitelanfängen ist ersetzt, eine Gold-Fassung des neuen Sterns gibt es nicht.
 
 ## Diagramme
 
